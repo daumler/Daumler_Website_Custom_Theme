@@ -270,4 +270,7 @@
 {{ if templates.Exists "partials/custom_js.html" }}
   {{ partial "custom_js" . }}
 {{ end }}
+{{ if not (templates.Exists "partials/hooks/body-end/home-navbar.html") }}
+  {{ partial "daumler/home-navbar.html" . }}
+{{ end }}
 {{ partial "blox-core/functions/get_hook" (dict "hook" "body-end" "context" .) }}

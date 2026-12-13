@@ -237,5 +237,8 @@
   {{ if templates.Exists "partials/custom_head.html" }}
     {{ partial "custom_head" . }}
   {{ end }}
+  {{ if not (templates.Exists "partials/hooks/head-end/navbar-panels.html") }}
+    {{ partial "daumler/navbar-panels.html" . }}
+  {{ end }}
   {{ partial "blox-core/functions/get_hook" (dict "hook" "head-end" "context" .) }}
 </head>
